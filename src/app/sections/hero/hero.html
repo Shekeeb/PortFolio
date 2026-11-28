@@ -1,0 +1,35 @@
+<section id="top" class="container hero" aria-labelledby="hero-title">
+  <div class="intro">
+    <p class="eyebrow">Hello, I'm</p>
+    <h1 id="hero-title">{{ profile.name }}</h1>
+    <p class="headline">{{ profile.headline }}</p>
+    <ul class="stacks" aria-label="Core stacks">
+      @for (stack of profile.stacks; track stack) {
+        <li>{{ stack }}</li>
+      }
+    </ul>
+    <p class="summary">{{ profile.summary }}</p>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="#projects">View projects <app-icon name="arrow" /></a>
+      <a class="btn" href="#contact"><app-icon name="mail" /> Get in touch</a>
+    </div>
+
+    <ul class="meta">
+      <li><app-icon name="pin" /> {{ profile.location }}</li>
+      <li>
+        <app-icon name="mail" /> <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      </li>
+    </ul>
+  </div>
+
+  <figure class="portrait">
+    <img
+      [ngSrc]="profile.photo"
+      width="400"
+      height="500"
+      priority
+      [alt]="'Portrait of ' + profile.name"
+    />
+  </figure>
+</section>

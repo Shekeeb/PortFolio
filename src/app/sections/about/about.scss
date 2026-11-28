@@ -1,0 +1,94 @@
+@use '../../../styles/breakpoints' as bp;
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.prose p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 1.25rem;
+}
+
+.prose .btn {
+  margin-top: 0.5rem;
+}
+
+.facts {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  dt {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  dd {
+    font-weight: 500;
+    margin-top: 0.15rem;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 4rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.spaced {
+  margin-top: 2.5rem;
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+
+  li {
+    display: grid;
+    gap: 0.15rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+strong {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.list li > .muted {
+  white-space: normal;
+}
+
+@include bp.down(md) {
+  .grid,
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}

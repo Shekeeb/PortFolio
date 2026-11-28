@@ -1,0 +1,103 @@
+@use '../../../styles/breakpoints' as bp;
+
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: block;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+:host(.scrolled) {
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border-color: var(--border);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 64px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+
+  span {
+    color: var(--accent);
+  }
+}
+
+ul a {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.15s;
+
+  &:hover,
+  &[aria-current] {
+    color: var(--text);
+  }
+
+  &[aria-current] {
+    text-decoration: underline 2px var(--accent);
+    text-underline-offset: 8px;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// Desktop: the popover list renders inline.
+@include bp.up(md) {
+  .menu-toggle {
+    display: none;
+  }
+
+  ul[popover] {
+    display: flex;
+    gap: 1.75rem;
+    position: static;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: visible;
+  }
+}
+
+// Mobile: native popover sheet (light-dismiss and Esc handled by the browser).
+@include bp.down(md) {
+  nav {
+    order: 2;
+  }
+
+  ul[popover] {
+    inset: 72px 1rem auto auto;
+    width: min(240px, calc(100% - 2rem));
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+
+    &:popover-open {
+      display: grid;
+      gap: 0.9rem;
+    }
+  }
+}

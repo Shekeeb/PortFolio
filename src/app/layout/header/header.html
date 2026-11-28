@@ -1,0 +1,43 @@
+<div class="container bar">
+  <a href="#top" class="brand" aria-label="Mohammed Shekeeb K — home">Shekeeb<span>.</span></a>
+
+  <nav aria-label="Primary">
+    <button
+      type="button"
+      class="icon-btn menu-toggle"
+      popovertarget="primary-menu"
+      aria-label="Open menu"
+    >
+      <app-icon name="menu" />
+    </button>
+
+    <ul id="primary-menu" #menu popover>
+      @for (item of nav; track item.id) {
+        <li>
+          <a
+            [href]="'#' + item.id"
+            [attr.aria-current]="active() === item.id ? 'location' : null"
+            (click)="closeMenu()"
+            >{{ item.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="icon-btn"
+      (click)="toggleTheme($event)"
+      [attr.aria-label]="
+        theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+      "
+    >
+      <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" />
+    </button>
+    <a class="btn btn-primary btn-sm" [href]="resumeUrl" download>
+      <app-icon name="download" /> Resume
+    </a>
+  </div>
+</div>

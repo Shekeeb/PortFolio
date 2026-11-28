@@ -1,0 +1,36 @@
+<section id="experience" class="section container" aria-labelledby="experience-title">
+  <app-section-header label="Experience" title="Work experience" headingId="experience-title" />
+
+  <ol class="timeline">
+    @for (role of roles; track role.company) {
+      <li class="role reveal">
+        <article>
+          <header>
+            <div>
+              <h3>{{ role.title }}</h3>
+              <p class="company">{{ role.company }} · {{ role.location }}</p>
+            </div>
+            <p class="period">
+              <time [attr.datetime]="role.start">{{ role.start | date: 'MMM yyyy' }}</time> –
+              @if (role.end; as end) {
+                <time [attr.datetime]="end">{{ end | date: 'MMM yyyy' }}</time>
+              } @else {
+                Present
+              }
+            </p>
+          </header>
+          <ul class="highlights">
+            @for (point of role.highlights; track $index) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            @for (tech of role.stack; track tech) {
+              <li class="tag">{{ tech }}</li>
+            }
+          </ul>
+        </article>
+      </li>
+    }
+  </ol>
+</section>

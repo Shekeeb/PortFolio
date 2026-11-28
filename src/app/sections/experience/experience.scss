@@ -1,0 +1,78 @@
+.timeline {
+  display: grid;
+  gap: 1.25rem;
+  border-left: 1px solid var(--border);
+  padding-left: 2rem;
+}
+
+.role {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: calc(-2rem - 5px);
+    top: 1.85rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+
+  &:first-child::before {
+    background: var(--accent);
+  }
+}
+
+article {
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+.company {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.period {
+  font: 500 0.85rem var(--font-mono);
+  color: var(--text-muted);
+}
+
+.highlights {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+
+  li {
+    position: relative;
+    padding-left: 1rem;
+    color: var(--text-muted);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+  }
+}

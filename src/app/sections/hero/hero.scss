@@ -1,0 +1,165 @@
+@use '../../../styles/breakpoints' as bp;
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 380px);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  min-height: min(calc(100svh - 64px), 820px);
+  padding-block: clamp(3rem, 8vw, 5rem);
+}
+
+.eyebrow {
+  font: 500 0.95rem var(--font-mono);
+  color: var(--accent);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin-top: 0.5rem;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.stacks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+
+  li {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font: 500 0.82rem var(--font-mono);
+    background: var(--surface);
+  }
+}
+
+.summary {
+  max-width: 54ch;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transform-origin: 50% 30%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  // Staggered entrance on load.
+  .intro > * {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+    @for $i from 1 through 7 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 70}ms;
+      }
+    }
+  }
+
+  .portrait {
+    animation: rise 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  // Scroll zoom: the photo zooms and the hero recedes as you scroll past it.
+  @supports (animation-timeline: scroll()) {
+    .portrait img {
+      animation: scroll-zoom linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+
+    .intro {
+      animation: recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes scroll-zoom {
+  to {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes recede {
+  to {
+    opacity: 0.35;
+    transform: translateY(-40px);
+  }
+}
+
+@include bp.down(md) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .portrait {
+    order: -1;
+    width: 140px;
+    border-radius: 50%;
+    aspect-ratio: 1;
+  }
+}

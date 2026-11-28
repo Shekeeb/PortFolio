@@ -1,0 +1,75 @@
+<section id="about" class="section container" aria-labelledby="about-title">
+  <app-section-header label="About" title="Full stack, end to end" headingId="about-title" />
+
+  <div class="grid">
+    <div class="prose">
+      @for (paragraph of profile.about; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+      <a class="btn" [href]="profile.resumeUrl" download
+        ><app-icon name="download" /> Download resume (PDF)</a
+      >
+    </div>
+
+    <dl class="facts reveal">
+      <div>
+        <dt>Current role</dt>
+        <dd>Full Stack Developer, Inno8ive</dd>
+      </div>
+      <div>
+        <dt>Experience</dt>
+        <dd>2+ years</dd>
+      </div>
+      <div>
+        <dt>Core stacks</dt>
+        <dd>{{ profile.stacks.join(', ') }}</dd>
+      </div>
+      <div>
+        <dt>Domains</dt>
+        <dd>{{ profile.domains.join(', ') }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="columns">
+    <section aria-labelledby="education-title">
+      <h3 id="education-title">Education</h3>
+      <ul class="list">
+        @for (item of education; track item.degree) {
+          <li class="reveal">
+            <div class="row">
+              <strong>{{ item.degree }}</strong>
+              <span class="muted">{{ item.period }}</span>
+            </div>
+            <span class="muted">{{ item.institution }} · {{ item.grade }}</span>
+          </li>
+        }
+      </ul>
+
+      <h3 id="awards-title" class="spaced">Awards</h3>
+      <ul class="list" aria-labelledby="awards-title">
+        @for (award of awards; track award.name) {
+          <li class="reveal">
+            <strong>{{ award.name }}</strong>
+            <span class="muted">{{ award.issuer }} · {{ award.detail }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="certifications-title">
+      <h3 id="certifications-title">Certifications</h3>
+      <ul class="list">
+        @for (cert of certifications; track cert.name) {
+          <li class="reveal">
+            <div class="row">
+              <strong>{{ cert.name }}</strong>
+              <span class="muted">{{ cert.date }}</span>
+            </div>
+            <span class="muted">{{ cert.issuer }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+</section>
